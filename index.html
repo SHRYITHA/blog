@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Blog - Home</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",sans-serif;}
+    body{background:#f9f9f9;color:#333;transition:background .3s,color .3s;}
+    body.dark{background:#121212;color:#ddd;}
+    nav{background:#0073e6;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;}
+    nav h1{color:#fff;}
+    nav ul{list-style:none;display:flex;gap:20px;}
+    nav ul li a{text-decoration:none;color:white;font-weight:500;}
+    nav ul li a:hover{color:#ffda44;}
+    .toggle-btn{background:white;border:none;border-radius:50%;width:35px;height:35px;cursor:pointer;}
+    .hero{height:40vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#0073e6;color:white;}
+    .hero h2{font-size:2.5rem;margin-bottom:10px;}
+    .hero p{font-size:1.2rem;margin-bottom:20px;}
+    .btn{padding:10px 20px;background:#ffda44;border:none;border-radius:6px;cursor:pointer;font-weight:600;}
+    .btn:hover{background:#ffc107;}
+    .container{max-width:1000px;margin:auto;padding:40px 20px;}
+    .card{background:#fff;padding:20px;border-radius:12px;box-shadow:0 4px 8px rgba(0,0,0,0.08);margin-bottom:20px;}
+    footer{background:#222;color:#aaa;text-align:center;padding:20px;margin-top:40px;}
+    .social{margin-top:10px;}
+    .social a{margin:0 8px;color:#aaa;text-decoration:none;font-size:1.2rem;}
+    body.dark nav{background:#333;}
+    body.dark .card{background:#1e1e1e;color:#ddd;}
+    body.dark footer{background:#000;}
+  </style>
+</head>
+<body>
+  <nav>
+    <h1>My Blog</h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="blogs.html">Blogs</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="toggle-btn" id="themeToggle">🌙</button>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h2>Welcome to My Blog 🌐</h2>
+    <p>Sharing knowledge, updates & ideas</p>
+    <button class="btn" onclick="location.href='blogs.html'">Read Blogs</button>
+  </section>
+
+  <!-- Featured Blogs -->
+  <div class="container">
+    <h2>Featured Posts</h2>
+    <div class="card">
+      <h3>🌱 Web Development Basics</h3>
+      <p>Learn the foundations of HTML, CSS, and JavaScript for building websites.</p>
+    </div>
+    <div class="card">
+      <h3>🚀 Getting Started with Git & GitHub</h3>
+      <p>A beginner-friendly guide to version control and collaborative coding.</p>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 My Blog Website | Designed with ❤️</p>
+    <div class="social">
+      <a href="#">🌐</a>
+      <a href="#">🐦</a>
+      <a href="#">📸</a>
+    </div>
+  </footer>
+
+  <script>
+    // Dark mode toggle
+    const toggleBtn=document.getElementById('themeToggle');
+    toggleBtn.addEventListener('click',()=>{
+      document.body.classList.toggle('dark');
+      toggleBtn.textContent=document.body.classList.contains('dark')?"☀️":"🌙";
+    });
+  </script>
+</body>
+</html>
